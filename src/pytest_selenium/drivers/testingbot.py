@@ -52,7 +52,7 @@ def pytest_selenium_capture_debug(item, report, extra):
     auth_url = get_auth_url(
         "https://testingbot.com/tests/{}.mp4".format(session_id), provider, session_id
     )
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.get_plugin("html")
     extra.append(pytest_html.extras.html(_video_html(auth_url, session_id)))
 
 
@@ -68,7 +68,7 @@ def pytest_selenium_runtest_makereport(item, report, summary, extra):
     # Add the job URL to the summary
     job_url = provider.JOB.format(session=session_id)
     summary.append("{0} Job: {1}".format(provider.name, job_url))
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.get_plugin("html")
     # Add the job URL to the HTML report
     extra.append(pytest_html.extras.url(job_url, "{0} Job".format(provider.name)))
 

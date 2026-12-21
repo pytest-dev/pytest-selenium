@@ -67,7 +67,7 @@ def pytest_selenium_runtest_makereport(item, report, summary, extra):
         job_url = job_info["automation_session"][provider.job_access]
         # Add the job URL to the summary
         summary.append("{0} Job: {1}".format(provider.name, job_url))
-        pytest_html = item.config.pluginmanager.getplugin("html")
+        pytest_html = item.config.pluginmanager.get_plugin("html")
         # Add the job URL to the HTML report
         extra.append(pytest_html.extras.url(job_url, "{0} Job".format(provider.name)))
     except Exception as e:
