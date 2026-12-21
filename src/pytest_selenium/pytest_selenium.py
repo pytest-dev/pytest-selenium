@@ -218,7 +218,7 @@ def pytest_configure(config):
         "bar"
         ")",
     )
-    metadata = config.pluginmanager.getplugin("metadata")
+    metadata = config.pluginmanager.get_plugin("metadata")
     if metadata:
         try:
             metadata = config._metadata
@@ -287,7 +287,7 @@ def _gather_url(item, report, driver, summary, extra):
     except Exception as e:
         summary.append("WARNING: Failed to gather URL: {0}".format(e))
         return
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.get_plugin("html")
     if pytest_html is not None:
         # add url to the html report
         extra.append(pytest_html.extras.url(url))
@@ -300,7 +300,7 @@ def _gather_screenshot(item, report, driver, summary, extra):
     except Exception as e:
         summary.append("WARNING: Failed to gather screenshot: {0}".format(e))
         return
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.get_plugin("html")
     if pytest_html is not None:
         # add screenshot to the html report
         extra.append(pytest_html.extras.image(screenshot, "Screenshot"))
@@ -312,14 +312,14 @@ def _gather_html(item, report, driver, summary, extra):
     except Exception as e:
         summary.append("WARNING: Failed to gather HTML: {0}".format(e))
         return
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.get_plugin("html")
     if pytest_html is not None:
         # add page source to the html report
         extra.append(pytest_html.extras.text(html, "HTML"))
 
 
 def _gather_logs(item, report, driver, summary, extra):
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.get_plugin("html")
     try:
         types = driver.log_types
     except Exception as e:
@@ -339,7 +339,7 @@ def _gather_logs(item, report, driver, summary, extra):
 
 
 def _gather_driver_log(item, summary, extra):
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.get_plugin("html")
     if (
         hasattr(item.config, "_driver_log")
         and item.config._driver_log is not None

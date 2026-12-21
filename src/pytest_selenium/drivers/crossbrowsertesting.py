@@ -53,7 +53,7 @@ def pytest_selenium_capture_debug(item, report, extra):
     )
 
     if videos and len(videos) > 0:
-        pytest_html = item.config.pluginmanager.getplugin("html")
+        pytest_html = item.config.pluginmanager.get_plugin("html")
         extra.append(pytest_html.extras.html(_video_html(videos[0])))
 
 
@@ -77,7 +77,7 @@ def pytest_selenium_runtest_makereport(item, report, summary, extra):
 
     url = info.get("show_result_public_url")
     summary.append("{0}: {1}".format(provider.name, url))
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.get_plugin("html")
     # Add the job URL to the HTML report
     extra.append(pytest_html.extras.url(url, provider.name))
 

@@ -58,7 +58,7 @@ def pytest_selenium_capture_debug(item, report, extra):
     if not provider.uses_driver(item.config.getoption("driver")):
         return
 
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.get_plugin("html")
     extra.append(pytest_html.extras.html(_video_html(item._driver.session_id)))
 
 
@@ -75,7 +75,7 @@ def pytest_selenium_runtest_makereport(item, report, summary, extra):
     provider = SauceLabs(item.config.getini("saucelabs_data_center"))
     job_url = get_job_url(item.config, provider, session_id)
     summary.append("{0} Job: {1}".format(provider.name, job_url))
-    pytest_html = item.config.pluginmanager.getplugin("html")
+    pytest_html = item.config.pluginmanager.get_plugin("html")
     # Add the job URL to the HTML report
     extra.append(pytest_html.extras.url(job_url, "{0} Job".format(provider.name)))
 
